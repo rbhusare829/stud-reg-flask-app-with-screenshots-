@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">🎓 Student Registration Portal</div>
+    <div class="nav-links">
+        <a href="{{ url_for('index') }}" class="nav-link active">📝 Register</a>
+        <a href="{{ url_for('students') }}" class="nav-link">👥 View Students</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="form-card">
+        <div class="form-header">
+            <h2>📋 Student Registration Form</h2>
+            <p>Khali form bhari aapli information submit kara</p>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Registration Form -->
+        <form action="{{ url_for('register') }}" method="POST" id="regForm">
+
+            <div class="form-group">
+                <label for="name">👤 Full Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name"
+                       placeholder="Tumcha full name taka"
+                       required minlength="2" maxlength="100">
+                <span class="error-msg" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">📧 Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email"
+                       placeholder="example@gmail.com"
+                       required maxlength="100">
+                <span class="error-msg" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">📱 Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone"
+                       placeholder="10 digit mobile number"
+                       required pattern="[0-9]{10}" maxlength="10">
+                <span class="error-msg" id="phoneError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="course">📚 Course <span class="required">*</span></label>
+                <select id="course" name="course" required>
+                    <option value="">-- Course निवडा --</option>
+                    <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+                    <option value="B.Tech Information Technology">B.Tech Information Technology</option>
+                    <option value="B.Tech Electronics">B.Tech Electronics</option>
+                    <option value="B.Tech Mechanical">B.Tech Mechanical</option>
+                    <option value="BCA">BCA</option>
+                    <option value="MCA">MCA</option>
+                    <option value="MBA">MBA</option>
+                    <option value="B.Sc Computer Science">B.Sc Computer Science</option>
+                    <option value="B.Com">B.Com</option>
+                    <option value="Other">Other</option>
+                </select>
+                <span class="error-msg" id="courseError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="address">🏠 Address <span class="required">*</span></label>
+                <textarea id="address" name="address"
+                          placeholder="Tumcha full address taka"
+                          required rows="3" maxlength="500"></textarea>
+                <span class="error-msg" id="addressError"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                ✅ Register Now
+            </button>
+        </form>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>🎓 Student Registration System | Flask Project 3</p>
+</footer>
+
+<script>
+// Client-side validation
+document.getElementById('regForm').addEventListener('submit', function(e) {
+    let valid = true;
+
+    // Name check
+    const name = document.getElementById('name').value.trim();
+    if (name.length < 2) {
+        document.getElementById('nameError').textContent = 'Name kam paksha 2 characters asto.';
+        valid = false;
+    } else {
+        document.getElementById('nameError').textContent = '';
+    }
+
+    // Phone check
+    const phone = document.getElementById('phone').value.trim();
+    if (!/^[0-9]{10}$/.test(phone)) {
+        document.getElementById('phoneError').textContent = '10 digit valid phone number taka.';
+        valid = false;
+    } else {
+        document.getElementById('phoneError').textContent = '';
+    }
+
+    // Course check
+    const course = document.getElementById('course').value;
+    if (!course) {
+        document.getElementById('courseError').textContent = 'Course select kara.';
+        valid = false;
+    } else {
+        document.getElementById('courseError').textContent = '';
+    }
+
+    if (!valid) e.preventDefault();
+});
+</script>
+
+</body>
+</html>
